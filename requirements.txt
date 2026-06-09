@@ -1,0 +1,11 @@
+# Core (HDC encoder/classifier/explainer + LR baseline + statistics)
+numpy
+scipy
+scikit-learn
+pandas
+rdkit            # cheminformatics (ECFP, SMILES); install via pip `rdkit` or conda `rdkit`
+matplotlib       # only for figure generation (make_iberamia_figures.py, figures.py)
+
+# Neural baselines (only needed for the MLP and GIN experiments)
+torch
+torch-geometric  # GIN baseline only; also requires a MolCLR checkpoint (see README)

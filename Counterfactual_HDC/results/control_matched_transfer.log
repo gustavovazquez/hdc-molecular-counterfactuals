@@ -1,0 +1,72 @@
+CONTROL: matched-size transfer (seed=0, n=200/dataset)
+
+=== bbbp ===
+  AUCs: hdc=0.847 lr=0.852 mlp=0.805 gin=0.791
+  mean |S|: hdc=7.58 lr=9.08 mlp=10.85 gin=2.01
+  --- transfer [full] P(tgt flips | src applied) ---
+   src/tgt    hdc     lr    mlp    gin
+       hdc   1.00   0.09   0.04   0.38
+        lr   0.33   1.00   0.19   0.48
+       mlp   0.33   0.34   1.00   0.58
+       gin   0.03   0.01   0.00   1.00
+  --- transfer [top1] P(tgt flips | src applied) ---
+   src/tgt    hdc     lr    mlp    gin
+       hdc   0.10   0.01   0.01   0.07
+        lr   0.07   0.04   0.00   0.06
+       mlp   0.05   0.02   0.02   0.07
+       gin   0.05   0.01   0.00   0.31
+  --- GIN sink asymmetry (flat<->GIN) ---
+    [full] hdc->gin=0.38  gin->hdc=0.03  (asym=+0.34)
+    [top1] hdc->gin=0.07  gin->hdc=0.05  (asym=+0.02)
+    [full] lr->gin=0.48  gin->lr=0.01  (asym=+0.47)
+    [top1] lr->gin=0.06  gin->lr=0.01  (asym=+0.05)
+    [full] mlp->gin=0.58  gin->mlp=0.00  (asym=+0.58)
+    [top1] mlp->gin=0.07  gin->mlp=0.00  (asym=+0.07)
+
+=== bace ===
+  AUCs: hdc=0.767 lr=0.800 mlp=0.780 gin=0.688
+  mean |S|: hdc=10.96 lr=4.97 mlp=12.88 gin=1.87
+  --- transfer [full] P(tgt flips | src applied) ---
+   src/tgt    hdc     lr    mlp    gin
+       hdc   1.00   0.28   0.14   0.26
+        lr   0.03   1.00   0.05   0.28
+       mlp   0.27   0.59   1.00   0.24
+       gin   0.00   0.01   0.00   1.00
+  --- transfer [top1] P(tgt flips | src applied) ---
+   src/tgt    hdc     lr    mlp    gin
+       hdc   0.01   0.05   0.01   0.20
+        lr   0.01   0.09   0.01   0.24
+       mlp   0.01   0.04   0.03   0.21
+       gin   0.00   0.01   0.00   0.67
+  --- GIN sink asymmetry (flat<->GIN) ---
+    [full] hdc->gin=0.26  gin->hdc=0.00  (asym=+0.26)
+    [top1] hdc->gin=0.20  gin->hdc=0.00  (asym=+0.20)
+    [full] lr->gin=0.28  gin->lr=0.01  (asym=+0.27)
+    [top1] lr->gin=0.24  gin->lr=0.01  (asym=+0.23)
+    [full] mlp->gin=0.24  gin->mlp=0.00  (asym=+0.24)
+    [top1] mlp->gin=0.21  gin->mlp=0.00  (asym=+0.21)
+
+=== clintox ===
+  AUCs: hdc=0.698 lr=0.770 mlp=0.644 gin=0.716
+  mean |S|: hdc=4.36 lr=14.81 mlp=nan gin=1.03
+  --- transfer [full] P(tgt flips | src applied) ---
+   src/tgt    hdc     lr    mlp    gin
+       hdc   1.00   0.01   0.00   0.69
+        lr   0.78   1.00   0.00   0.97
+       mlp    nan    nan    nan    nan
+       gin   0.12   0.00   0.00   1.00
+  --- transfer [top1] P(tgt flips | src applied) ---
+   src/tgt    hdc     lr    mlp    gin
+       hdc   0.20   0.01   0.00   0.26
+        lr   0.19   0.01   0.00   0.19
+       mlp    nan    nan    nan    nan
+       gin   0.12   0.00   0.00   0.97
+  --- GIN sink asymmetry (flat<->GIN) ---
+    [full] hdc->gin=0.69  gin->hdc=0.12  (asym=+0.57)
+    [top1] hdc->gin=0.26  gin->hdc=0.12  (asym=+0.14)
+    [full] lr->gin=0.97  gin->lr=0.00  (asym=+0.97)
+    [top1] lr->gin=0.19  gin->lr=0.00  (asym=+0.19)
+    [full] mlp->gin=nan  gin->mlp=0.00  (asym=+nan)
+    [top1] mlp->gin=nan  gin->mlp=0.00  (asym=+nan)
+
+saved results/control_matched_transfer.pkl

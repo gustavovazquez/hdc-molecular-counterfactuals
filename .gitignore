@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# Cached datasets / embeddings (not redistributed — see README)
+molnet_utils/data/*.csv
+molnet_utils/data/*.csv.gz
+molnet_utils/data/*.npz
+
+# OS / editor cruft
+.DS_Store
+.ipynb_checkpoints/
