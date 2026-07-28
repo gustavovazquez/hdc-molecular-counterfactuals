@@ -78,6 +78,7 @@ Table. Predictive performance (F1 / ROC-AUC) on the scaffold-split test fold, av
 | ClinTox | .234 / .708 | .299 / .770 | .000 / .643 | .000 / .717 |
 
 
+
 **GIN experiments only:** the GIN baseline uses a pretrained MolCLR graph-isomorphism
 encoder. Clone the MolCLR repository as a sibling of this repo (`../MolCLR`) so its
 pretrained checkpoint is at `../MolCLR/ckpt/pretrained_gin/checkpoints/model.pth`; only
