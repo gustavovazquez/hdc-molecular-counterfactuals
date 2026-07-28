@@ -68,6 +68,16 @@ Place the three MoleculeNet CSV files in `molnet_utils/data/`:
 These are the standard MoleculeNet benchmark files (e.g. from the MoleculeNet /
 DeepChem distribution). They are not redistributed here.
 
+## Model´s performance
+Table. Predictive performance (F1 / ROC-AUC) on the scaffold-split test fold, averaged over five seeds. Each model uses its own representation; no counterfactual search is involved.
+
+| Dataset | HDC         | LR          | MLP         | GIN         |
+|:--------|:-----------:|:-----------:|:-----------:|:-----------:|
+| BBBP    | .861 / .851 | .894 / .852 | .880 / .786 | .867 / .792 |
+| BACE    | .577 / .768 | .684 / .800 | .626 / .771 | .513 / .688 |
+| ClinTox | .234 / .708 | .299 / .770 | .000 / .643 | .000 / .717 |
+
+
 **GIN experiments only:** the GIN baseline uses a pretrained MolCLR graph-isomorphism
 encoder. Clone the MolCLR repository as a sibling of this repo (`../MolCLR`) so its
 pretrained checkpoint is at `../MolCLR/ckpt/pretrained_gin/checkpoints/model.pth`; only
